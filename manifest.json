@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.1.4.bin",
-        "md5": "23d373a471b8d725beb50b09370d835d",
-        "summary": "Low-RAM OTA reliability improvements"
+        "path": "pixel-v2.1.5.bin",
+        "md5": "7c6f0fdc0f6de06310a40ce43da0405a",
+        "summary": "Open Wi-Fi setup and 30-minute firmware checks"
       }
     }
   ]

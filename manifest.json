@@ -1,0 +1,14 @@
+{
+  "name": "Pixel Pet",
+  "version": "2.1.1",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "ota": {
+        "path": "pixel-v2.1.1.bin",
+        "md5": "353cbf8240b0a41bb0e1f96b65186320",
+        "summary": "Portable Edition automatic update test"
+      }
+    }
+  ]
+}

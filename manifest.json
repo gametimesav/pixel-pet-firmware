@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.1.3.bin",
-        "md5": "b2b86ee3cba5f3f9ae7ec757f9b112e6",
-        "summary": "Portable Edition with TLS memory optimization"
+        "path": "pixel-v2.1.4.bin",
+        "md5": "23d373a471b8d725beb50b09370d835d",
+        "summary": "Low-RAM OTA reliability improvements"
       }
     }
   ]

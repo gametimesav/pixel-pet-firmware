@@ -1,0 +1,14 @@
+{
+  "name": "Pixel Pet",
+  "version": "2.1.4",
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "ota": {
+        "path": "pixel-v2.1.4.bin",
+        "md5": "23d373a471b8d725beb50b09370d835d",
+        "summary": "Low-RAM OTA reliability improvements"
+      }
+    }
+  ]
+}

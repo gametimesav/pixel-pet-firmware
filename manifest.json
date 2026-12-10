@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.1.6.bin",
-        "md5": "fcf7748d9003cac6751d4c39f94f084f",
-        "summary": "Improved touchscreen calibration and bottom navigation buttons"
+        "path": "pixel-v2.1.7.bin",
+        "md5": "4ca14165ef52079677cfa5de259bb646",
+        "summary": "Private opt-in device monitor with six-hour check-ins"
       }
     }
   ]

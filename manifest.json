@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.1.5.bin",
-        "md5": "7c6f0fdc0f6de06310a40ce43da0405a",
-        "summary": "Open Wi-Fi setup and 30-minute firmware checks"
+        "path": "pixel-v2.1.6.bin",
+        "md5": "fcf7748d9003cac6751d4c39f94f084f",
+        "summary": "Improved touchscreen calibration and bottom navigation buttons"
       }
     }
   ]

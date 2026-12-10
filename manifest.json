@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.1.8",
+  "version": "2.2.1",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.1.8.bin",
-        "md5": "6e6226fd34e5398d3eb319601fc85dbf",
-        "summary": "Automatic family registration with dashboard approval"
+        "path": "pixel-v2.2.1.bin",
+        "md5": "e2a203054e9f63439776e40ae7c291cf",
+        "summary": "Maintenance-mode OTA installation test"
       }
     }
   ]

@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.1.7",
+  "version": "2.1.8",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.1.7.bin",
-        "md5": "4ca14165ef52079677cfa5de259bb646",
-        "summary": "Private opt-in device monitor with six-hour check-ins"
+        "path": "pixel-v2.1.8.bin",
+        "md5": "6e6226fd34e5398d3eb319601fc85dbf",
+        "summary": "Automatic family registration with dashboard approval"
       }
     }
   ]

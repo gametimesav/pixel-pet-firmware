@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.2.1.bin",
-        "md5": "e2a203054e9f63439776e40ae7c291cf",
-        "summary": "Maintenance-mode OTA installation test"
+        "path": "pixel-v2.2.2.bin",
+        "md5": "a1718f971ea65fdac9907701136562fb",
+        "summary": "Registration recovery, brightness defaults, 12-hour update checks and shorter retry cooldown"
       }
     }
   ]

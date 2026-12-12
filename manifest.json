@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.2.3",
+  "version": "2.2.4",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.2.3.bin",
-        "md5": "4d4a04be404a4cd16458f6d09c9008cb",
-        "summary": "Star shop purchase deductions, persistent ownership and lifetime learning progress"
+        "path": "pixel-v2.2.4.bin",
+        "md5": "7aad571091ed690d2e5accafccb92bed",
+        "summary": "Wi-Fi required screen with 5-second connection checks; internet access not required"
       }
     }
   ]

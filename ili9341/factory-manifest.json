@@ -1,6 +1,6 @@
 {
   "name": "Pixel Pet ILI9341",
-  "version": "2.3.0",
+  "version": "2.3.4",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -9,7 +9,7 @@
       "improv": false,
       "parts": [
         {
-          "path": "pixel-v2.3.0-factory.bin",
+          "path": "pixel-v2.3.4-factory.bin",
           "offset": 0
         }
       ]

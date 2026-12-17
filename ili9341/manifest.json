@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet ILI9341",
-  "version": "2.3.0",
+  "version": "2.3.4",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.3.0.bin",
-        "md5": "ba94331b166081eec46233536d8190d5",
-        "summary": "Optional microSD questions; Wi-Fi required with 5-second checks; ILI9341 display firmware"
+        "path": "pixel-v2.3.4.bin",
+        "md5": "fc94ca3f577bd4a9d9e637384ae8e22d",
+        "summary": "Stable microSD SPI and display refresh; improved touch targets; Wi-Fi required; ILI9341"
       }
     }
   ]

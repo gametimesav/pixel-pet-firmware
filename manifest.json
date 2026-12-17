@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.2.4",
+  "version": "2.3.0",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.2.4.bin",
-        "md5": "7aad571091ed690d2e5accafccb92bed",
-        "summary": "Wi-Fi required screen with 5-second connection checks; internet access not required"
+        "path": "pixel-v2.3.0.bin",
+        "md5": "c79b75b5df1c069f231bc541a57f0673",
+        "summary": "MicroSD question support and ST7789 display firmware"
       }
     }
   ]

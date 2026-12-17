@@ -8,28 +8,181 @@
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#edf5fc;background:#101e32;line-height:1.6;--mint:#9af2cc;--muted:#b7c6d6;--panel:#1b2e44}*{box-sizing:border-box}body{margin:0}main{max-width:740px;margin:0 auto;padding:48px 20px 36px}header{text-align:center}h1{font-size:clamp(2.5rem,8vw,4rem);letter-spacing:-.055em;line-height:1;margin:14px 0;color:var(--mint)}header p{margin:4px 0 14px;color:var(--muted)}.version{display:inline-block;font-size:.82rem;letter-spacing:.08em;border:1px solid #476079;border-radius:24px;padding:4px 14px}.pet{width:176px;max-width:60%;height:auto}section{background:var(--panel);border:1px solid #32495f;border-radius:20px;margin-top:24px;padding:clamp(18px,4vw,30px)}h2{font-size:1.25rem;margin:0 0 10px;color:var(--mint)}p{margin:8px 0}ol{padding-left:1.4em}li{padding:4px 0}a{color:var(--mint);text-underline-offset:3px}button{font:inherit;font-weight:750;background:var(--mint);color:#102b27;border:0;border-radius:12px;padding:15px 24px;cursor:pointer;width:100%;margin:12px 0 4px}button:hover{background:#b9ffdf}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffe09a;outline-offset:4px}.warning{border-left:4px solid #ffd58a;padding:10px 14px;background:#382f26;color:#ffe4b4;border-radius:7px;margin:14px 0}.muted{color:var(--muted);font-size:.9rem}footer{text-align:center;margin-top:24px;color:var(--muted);font-size:.9rem}details{margin-top:14px}summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere}esp-web-install-button{display:block;--esp-tools-button-color:#9af2cc;--esp-tools-button-text-color:#102b27;--esp-tools-button-border-radius:12px}esp-web-install-button:not(:defined)>[slot="activate"]{display:none}#loading{color:var(--muted);font-size:.9rem}esp-web-install-button:defined+#loading{display:none}
+
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:not-allowed}h3{font-size:1.05rem;margin:0 0 8px;color:#edf5fc}.step{border-top:1px solid #32495f;margin-top:20px;padding-top:18px}.check{display:flex;align-items:flex-start;gap:10px;margin:14px 0;cursor:pointer}.check input{width:18px;height:18px;margin-top:4px;flex-shrink:0;accent-color:var(--mint)}select{display:block;padding:10px;max-width:100%;font:inherit;color:#edf5fc;border:1px solid #476079;border-radius:8px;background:#101e32;margin:8px 0}select:focus-visible{outline:3px solid #ffe09a}.result{background:#101e32;border-radius:8px;padding:12px;overflow-wrap:anywhere}
 </style>
 </head>
 <body><main>
 <header>
 <svg class="pet" viewBox="0 0 180 125" role="img" aria-label="Smiling Pixel Pet"><rect x="3" y="3" width="174" height="119" rx="22" fill="#40556d"/><rect x="12" y="12" width="156" height="101" rx="15" fill="#15273b"/><rect x="43" y="35" width="26" height="37" rx="10" fill="#9af2cc"/><rect x="111" y="35" width="26" height="37" rx="10" fill="#9af2cc"/><path d="M70 83Q90 101 110 83" fill="none" stroke="#9af2cc" stroke-width="5" stroke-linecap="round"/><ellipse cx="34" cy="81" rx="11" ry="5" fill="#edaaa9"/><ellipse cx="146" cy="81" rx="11" ry="5" fill="#edaaa9"/></svg>
-<h1>Pixel Pet</h1><p>My Little Learning Buddy</p><span class="version">FACTORY INSTALLER · V2.2.4</span>
+<h1>Pixel Pet</h1><p>My Little Learning Buddy</p><span class="version">UNIVERSAL INSTALLER · V2.3.0 BETA</span>
 </header>
 <section aria-labelledby="install-title">
-<h2 id="install-title">Meet your new learning buddy</h2>
-<p>Install Pixel on a new ESP32-2432S028-7789 CYD board. Use Chrome or Edge on a computer, a USB data cable, and a stable internet connection.</p>
-<div class="warning"><strong>New boards only.</strong> Factory installation can erase Wi-Fi credentials, learning progress, stars, purchases and monitoring registration. Existing Pixels should use their built-in wireless updater. The installer detects the ESP32 chip family, not the display model; verify your board before continuing.</div>
-<ol><li>Connect the compatible board to your computer using USB.</li><li>Click Install Pixel Firmware and choose its serial port.</li><li>Choose Install, and erase the flash if prompted for a brand-new board. Keep USB connected until the installer finishes.</li></ol>
-<esp-web-install-button manifest="./factory-manifest.json">
-<button slot="activate" type="button">Install Pixel Firmware</button>
-<span slot="unsupported">This browser does not support USB installation. Open this page in desktop Chrome or Edge.</span>
-<span slot="not-allowed">Open the HTTPS version of this page to install.</span>
+<h2 id="install-title">Install your learning buddy</h2>
+<p>For new 2.8-inch ESP32-2432S028 CYD boards with resistive touch and an ILI9341 or ST7789 display. Use desktop Chrome or Edge, a USB data cable and an internet connection.</p>
+<div class="warning"><strong>New or spare boards only.</strong> Factory installation can erase saved Wi-Fi credentials, learning progress, stars, purchases and monitoring registration. Connect only one supported board and keep the same USB board connected throughout. Existing working Pixels should use their correct wireless update channel.</div>
+<p id="files" role="status" class="muted">Checking firmware availability…</p>
+<noscript><p>Enable JavaScript to use the USB installer. Do not choose a firmware file without confirming your display type.</p></noscript>
+<div id="workflow" hidden>
+<label class="check"><input id="ack" type="checkbox"> I am using a new or spare supported board and accept that factory flashing may erase saved data.</label>
+<div class="step">
+<h3>1. Install display detector</h3>
+<p>Install the temporary diagnostic, then close the installation dialog. The display may stay blank; this is normal.</p>
+<div id="detector" hidden>
+<esp-web-install-button manifest="./detector/factory-manifest.json">
+<button slot="activate" type="button">Install display detector</button>
+<span slot="unsupported">Open this page in desktop Chrome or Edge.</span>
+<span slot="not-allowed">Open the HTTPS version of this page.</span>
 </esp-web-install-button>
-<p id="loading">Loading the USB installer… If it does not load, use the manual download below.</p>
-<p class="muted">Prefer a manual installation? <a href="./pixel-v2.2.4-factory.bin" download>Download the factory binary</a> and install it using <a href="https://web.esphome.io/" target="_blank" rel="noopener">ESPHome Web</a>.</p>
-<noscript><p>JavaScript is needed for browser installation. Use the manual download or enable JavaScript.</p></noscript>
+</div>
+</div>
+<div class="step">
+<h3>2. Detect display</h3>
+<p>After the detector finishes, select the same board’s USB port. Do not switch or unplug boards.</p>
+<button id="read" disabled type="button">Detect display</button>
+<p id="status" class="result" role="status" aria-live="polite">Waiting for the detector.</p>
+</div>
+<div class="step">
+<h3>3. Install Pixel Pet</h3>
+<p id="selection">The matching firmware will be selected automatically.</p>
+<div id="st7789" hidden><esp-web-install-button manifest="./st7789-factory-manifest.json">
+<button slot="activate" type="button">Install Pixel Pet — ST7789</button>
+<span slot="unsupported">Open this page in desktop Chrome or Edge.</span>
+</esp-web-install-button></div>
+<div id="ili9341" hidden><esp-web-install-button manifest="./ili9341/factory-manifest.json">
+<button slot="activate" type="button">Install Pixel Pet — ILI9341</button>
+<span slot="unsupported">Open this page in desktop Chrome or Edge.</span>
+</esp-web-install-button></div>
+<details id="manual" hidden>
+<summary>My display could not be detected</summary>
+<p>Choose a driver only if the board manufacturer or previously working firmware identifies it. Do not guess.</p>
+<label for="driver">Confirmed display driver</label>
+<select id="driver"><option value="">Select a verified driver</option><option value="ST7789">ST7789</option><option value="ILI9341">ILI9341</option></select>
+<label class="check"><input id="verified" type="checkbox"> I have independently confirmed this driver and compatible board pinout.</label>
+<button id="manualApply" type="button" disabled>Use verified driver</button>
+</details>
+</div>
+</div>
 </section>
 <section aria-labelledby="setup-title"><h2 id="setup-title">First-time setup</h2><ol><li>After flashing, power on Pixel.</li><li>Connect your phone to the temporary <strong>Pixel-Setup</strong> Wi-Fi network and open <code>http://192.168.4.1</code> if the setup page does not appear automatically.</li><li>Enter the home Wi-Fi details and return your phone to its usual network. Pixel requires a Wi-Fi connection to play; internet access is not required for play.</li><li>The device can check for firmware updates over the internet automatically. A registration request is sent for dashboard approval.</li></ol><p class="muted">The temporary setup network is open; configure it in a trusted location. Approved device reports contain firmware version and check-in information, not location or learning progress. Parents can stop reports in Device Monitor.</p><p><a href="./parent-guide.html">Read the parent guide →</a></p></section>
 <section><h2>Need help?</h2><details><summary>No USB serial port appears</summary><p>Try a known-good USB data cable, a different port and close other serial monitors. If the board uses a USB-to-serial chip requiring a driver, install the appropriate driver for your board and operating system.</p></details><details><summary>Unable to enter flash mode</summary><p>If your board has BOOT and RESET buttons, hold BOOT, briefly press RESET, then release BOOT after entering download mode. Retry the installer. Follow the board's instructions if its controls differ.</p></details><details><summary>Already own a working Pixel?</summary><p>Do not use the factory installer for routine upgrades. Use Check Updates in Parent Settings and leave the screen untouched for three minutes.</p></details></section>
 <footer>Pixel Pet · Made for learning, play and discovery</footer>
-</main></body></html>
+</main>
+<script type="module">
+const el = id => document.getElementById(id);
+const firmware = Object.freeze({
+  detector: {manifest:'./detector/factory-manifest.json',file:'pixel-display-detector-factory.bin',version:'1.1.0',name:'Pixel Pet Display Detector',size:247792},
+  ST7789: {manifest:'./st7789-factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ST7789',size:1507712},
+  ILI9341: {manifest:'./ili9341/factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ILI9341',size:1507760}
+});
+class PanelReports {
+  constructor(){this.previous=null;this.count=0;this.conflict=false;}
+  line(line){
+    const match=/\bPIXEL_PANEL_V1=(ST7789|ILI9341|UNKNOWN)\b/.exec(line);
+    if(!match)return null;
+    const panel=match[1];
+    if(this.previous!==null&&panel!==this.previous)this.conflict=true;
+    this.previous=panel;
+    this.count++;
+    return this.count<2?null:this.conflict?'UNKNOWN':panel;
+  }
+}
+const known = panel => panel === 'ST7789' || panel === 'ILI9341';
+let busy=false, ready=false, generation=0;
+const status=message=>el('status').textContent=message;
+function clearChoice(){
+  el('st7789').hidden=true; el('ili9341').hidden=true;
+  el('selection').textContent='The matching firmware will be selected automatically.';
+  el('manual').hidden=true; el('driver').value=''; el('verified').checked=false;
+  el('manualApply').disabled=true;
+}
+function showChoice(panel,manual=false){
+  if(!el('ack').checked||!known(panel)||!ready||busy)return;
+  clearChoice();
+  el(panel.toLowerCase()).hidden=false;
+  el('selection').textContent=(manual?'Verified manually: ':'Detected: ')+panel+'. Select the same USB board again to install its firmware.';
+}
+function sync(){
+  el('detector').hidden=!ready||!el('ack').checked||busy;
+  el('read').disabled=!ready||!el('ack').checked||busy;
+}
+el('ack').addEventListener('change',()=>{generation++;clearChoice();sync();});
+for(const id of ['driver','verified'])el(id).addEventListener('change',()=>{
+  el('manualApply').disabled=!known(el('driver').value)||!el('verified').checked||!el('ack').checked||busy;
+});
+el('manualApply').addEventListener('click',()=>{
+  if(!el('manual').hidden&&el('verified').checked)showChoice(el('driver').value,true);
+});
+el('detector').addEventListener('click',()=>{generation++;clearChoice();status('After the detector finishes, close the dialog and click Detect display.');});
+el('read').addEventListener('click',async()=>{
+  if(!ready||!el('ack').checked||busy)return;
+  const attempt=++generation;
+  clearChoice();busy=true;sync();status('Select the detector’s USB serial port.');
+  let port,reader,timer,detected=null,opened=false,failed=false;
+  try{
+    port=await navigator.serial.requestPort();
+    await port.open({baudRate:115200});opened=true;
+    reader=port.readable.getReader();
+    const decoder=new TextDecoder(),reports=new PanelReports();
+    let buffer='';
+    status('Reading controller reports…');
+    timer=setTimeout(()=>{reader.cancel().catch(()=>{});},12000);
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split(/\r?\n/);
+      buffer=lines.pop().slice(-4096);
+      for(const line of lines){
+        detected=reports.line(line);
+        if(detected)break;
+      }
+      if(detected)break;
+    }
+  }catch(error){
+    failed=true;status('Could not read the USB port. Close other serial monitors and the installation dialog, then try again.');
+  }finally{
+    clearTimeout(timer);
+    if(reader){try{await reader.cancel();}catch{}try{reader.releaseLock();}catch{}}
+    if(opened){try{await port.close();}catch{failed=true;status('Could not release USB. Reconnect the board and run detection again.');}}
+    busy=false;sync();
+  }
+  if(attempt!==generation||!el('ack').checked||failed)return;
+  if(known(detected)){
+    status('Display detected: '+detected);
+    showChoice(detected);
+  }else{
+    status(detected==='UNKNOWN'?'The detector could not reliably identify the controller.':'No valid detector reports received. Confirm the detector was flashed and try again.');
+    // A manual path requires independent verification; there is no automatic fallback.
+    el('manual').hidden=false;
+  }
+});
+if('serial' in navigator){
+  const invalidate=()=>{generation++;clearChoice();status('USB connection changed. Run detection again with only one board connected.');sync();};
+  navigator.serial.addEventListener('disconnect',invalidate);
+  navigator.serial.addEventListener('connect',invalidate);
+}
+async function verifyManifest(spec){
+  const url=new URL(spec.manifest,location.href);
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok)throw Error('Missing manifest');
+  const m=await r.json(), build=m.builds?.[0], part=build?.parts?.[0];
+  if(m.name!==spec.name||m.version!==spec.version||m.builds.length!==1||build.chipFamily!=='ESP32'||build.parts.length!==1||part.path!==spec.file||part.offset!==0)
+    throw Error('Unexpected manifest');
+  const bin=await fetch(new URL(part.path,url),{method:'HEAD',cache:'no-store'});
+  const len=bin.headers.get('content-length');
+  if(!bin.ok||(len!==null&&Number(len)!==spec.size)||(bin.headers.get('content-type')||'').includes('text/html'))throw Error('Missing or unexpected factory binary');
+}
+if(!window.isSecureContext||!('serial' in navigator)){
+  el('files').textContent='USB installation requires desktop Chrome or Edge on HTTPS.';
+}else{
+  Promise.all(Object.values(firmware).map(verifyManifest)).then(()=>{
+    ready=true;el('files').textContent='Firmware ready. Connect one supported board.';
+    el('workflow').hidden=false;sync();
+  }).catch(()=>{
+    el('files').textContent='Firmware files are not ready. Please try again later.';
+  });
+}
+
+</script>
+</body></html>

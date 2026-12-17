@@ -15,7 +15,7 @@
 <body><main>
 <header>
 <svg class="pet" viewBox="0 0 180 125" role="img" aria-label="Smiling Pixel Pet"><rect x="3" y="3" width="174" height="119" rx="22" fill="#40556d"/><rect x="12" y="12" width="156" height="101" rx="15" fill="#15273b"/><rect x="43" y="35" width="26" height="37" rx="10" fill="#9af2cc"/><rect x="111" y="35" width="26" height="37" rx="10" fill="#9af2cc"/><path d="M70 83Q90 101 110 83" fill="none" stroke="#9af2cc" stroke-width="5" stroke-linecap="round"/><ellipse cx="34" cy="81" rx="11" ry="5" fill="#edaaa9"/><ellipse cx="146" cy="81" rx="11" ry="5" fill="#edaaa9"/></svg>
-<h1>Pixel Pet</h1><p>My Little Learning Buddy</p><span class="version">UNIVERSAL INSTALLER · V2.3.0 BETA</span>
+<h1>Pixel Pet</h1><p>My Little Learning Buddy</p><span class="version">UNIVERSAL INSTALLER · V2.3.4</span>
 </header>
 <section aria-labelledby="install-title">
 <h2 id="install-title">Install your learning buddy</h2>
@@ -72,8 +72,8 @@
 const el = id => document.getElementById(id);
 const firmware = Object.freeze({
   detector: {manifest:'./detector/factory-manifest.json',file:'pixel-display-detector-factory.bin',version:'1.1.0',name:'Pixel Pet Display Detector',size:247792,sha256:'6c90773a481b915fcbe772dc9ad9d3016e09ff1b3013ba90fefeb7c8a1f9d588'},
-  ST7789: {manifest:'./st7789-factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ST7789',size:1507712,sha256:'7982447d7c338df2d4c8ebd4ce54f7dce833127b955bb985e65ee2ceec18ff2d'},
-  ILI9341: {manifest:'./ili9341/factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ILI9341',size:1507760,sha256:'f4938b6c199336008f3781cf85ed42a7960247ca79a4ddbff80b860df534ac3d'}
+  ST7789: {manifest:'./st7789-factory-manifest.json',file:'pixel-v2.3.4-factory.bin',version:'2.3.4',name:'Pixel Pet ST7789',size:1511616,sha256:'60320a3a76c5b9ba4569803a278843b35c34b1d65876a3b40b99eded9d4206d0'},
+  ILI9341: {manifest:'./ili9341/factory-manifest.json',file:'pixel-v2.3.4-factory.bin',version:'2.3.4',name:'Pixel Pet ILI9341',size:1511616,sha256:'e7fa9d8d2bcaefa83c98f5ad2671c2564124181aef5e179808d5aca47d3d3e06'}
 });
 class PanelReports {
   constructor(){this.previous=null;this.count=0;this.conflict=false;}

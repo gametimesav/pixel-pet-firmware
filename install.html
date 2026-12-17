@@ -21,7 +21,7 @@
 <h2 id="install-title">Install your learning buddy</h2>
 <p>For new 2.8-inch ESP32-2432S028 CYD boards with resistive touch and an ILI9341 or ST7789 display. Use desktop Chrome or Edge, a USB data cable and an internet connection.</p>
 <div class="warning"><strong>New or spare boards only.</strong> Factory installation can erase saved Wi-Fi credentials, learning progress, stars, purchases and monitoring registration. Connect only one supported board and keep the same USB board connected throughout. Existing working Pixels should use their correct wireless update channel.</div>
-<p id="files" role="status" class="muted">Checking firmware availability…</p>
+<p id="files" role="status" class="muted">Verifying firmware files…</p>
 <noscript><p>Enable JavaScript to use the USB installer. Do not choose a firmware file without confirming your display type.</p></noscript>
 <div id="workflow" hidden>
 <label class="check"><input id="ack" type="checkbox"> I am using a new or spare supported board and accept that factory flashing may erase saved data.</label>
@@ -71,9 +71,9 @@
 <script type="module">
 const el = id => document.getElementById(id);
 const firmware = Object.freeze({
-  detector: {manifest:'./detector/factory-manifest.json',file:'pixel-display-detector-factory.bin',version:'1.1.0',name:'Pixel Pet Display Detector',size:247792},
-  ST7789: {manifest:'./st7789-factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ST7789',size:1507712},
-  ILI9341: {manifest:'./ili9341/factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ILI9341',size:1507760}
+  detector: {manifest:'./detector/factory-manifest.json',file:'pixel-display-detector-factory.bin',version:'1.1.0',name:'Pixel Pet Display Detector',size:247792,sha256:'6c90773a481b915fcbe772dc9ad9d3016e09ff1b3013ba90fefeb7c8a1f9d588'},
+  ST7789: {manifest:'./st7789-factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ST7789',size:1507712,sha256:'7982447d7c338df2d4c8ebd4ce54f7dce833127b955bb985e65ee2ceec18ff2d'},
+  ILI9341: {manifest:'./ili9341/factory-manifest.json',file:'pixel-v2.3.0-factory.bin',version:'2.3.0',name:'Pixel Pet ILI9341',size:1507760,sha256:'f4938b6c199336008f3781cf85ed42a7960247ca79a4ddbff80b860df534ac3d'}
 });
 class PanelReports {
   constructor(){this.previous=null;this.count=0;this.conflict=false;}
@@ -162,16 +162,27 @@ if('serial' in navigator){
   navigator.serial.addEventListener('disconnect',invalidate);
   navigator.serial.addEventListener('connect',invalidate);
 }
+// Validate the actual decoded response body, never the HTTP Content-Length:
+ // GitHub Pages can gzip even .bin files, making that header the compressed size.
 async function verifyManifest(spec){
   const url=new URL(spec.manifest,location.href);
   const r=await fetch(url,{cache:'no-store'});
-  if(!r.ok)throw Error('Missing manifest');
-  const m=await r.json(), build=m.builds?.[0], part=build?.parts?.[0];
-  if(m.name!==spec.name||m.version!==spec.version||m.builds.length!==1||build.chipFamily!=='ESP32'||build.parts.length!==1||part.path!==spec.file||part.offset!==0)
-    throw Error('Unexpected manifest');
-  const bin=await fetch(new URL(part.path,url),{method:'HEAD',cache:'no-store'});
-  const len=bin.headers.get('content-length');
-  if(!bin.ok||(len!==null&&Number(len)!==spec.size)||(bin.headers.get('content-type')||'').includes('text/html'))throw Error('Missing or unexpected factory binary');
+  if(!r.ok)throw Error(spec.name+': manifest HTTP '+r.status);
+  let m;
+  try{m=await r.json();}catch{throw Error(spec.name+': invalid manifest JSON');}
+  const build=m.builds?.[0],part=build?.parts?.[0];
+  if(m.name!==spec.name||m.version!==spec.version||m.builds?.length!==1||build?.chipFamily!=='ESP32'||build.parts?.length!==1||part?.path!==spec.file||part.offset!==0)
+    throw Error(spec.name+': unexpected manifest');
+  const bin=await fetch(new URL(part.path,url),{cache:'no-cache'});
+  if(!bin.ok)throw Error(spec.name+': binary HTTP '+bin.status);
+  if((bin.headers.get('content-type')||'').includes('text/html'))
+    throw Error(spec.name+': firmware URL served HTML instead of binary');
+  const bytes=await bin.arrayBuffer();
+  if(bytes.byteLength!==spec.size)
+    throw Error(spec.name+': incorrect decoded file size ('+bytes.byteLength+' bytes)');
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  const hex=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex!==spec.sha256)throw Error(spec.name+': firmware checksum mismatch');
 }
 if(!window.isSecureContext||!('serial' in navigator)){
   el('files').textContent='USB installation requires desktop Chrome or Edge on HTTPS.';
@@ -179,8 +190,8 @@ if(!window.isSecureContext||!('serial' in navigator)){
   Promise.all(Object.values(firmware).map(verifyManifest)).then(()=>{
     ready=true;el('files').textContent='Firmware ready. Connect one supported board.';
     el('workflow').hidden=false;sync();
-  }).catch(()=>{
-    el('files').textContent='Firmware files are not ready. Please try again later.';
+  }).catch(error=>{
+    el('files').textContent='Firmware verification failed: '+(error?.message||'Network error')+'. Refresh and try again.';
   });
 }
 

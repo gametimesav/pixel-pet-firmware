@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.3.0",
+  "version": "2.3.4",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.3.0.bin",
-        "md5": "c79b75b5df1c069f231bc541a57f0673",
-        "summary": "MicroSD question support and ST7789 display firmware"
+        "path": "pixel-v2.3.4.bin",
+        "md5": "f9be6e66dd9505741613be95d00f919e",
+        "summary": "Stable microSD SPI and display refresh; improved touch targets; Wi-Fi required; ST7789"
       }
     }
   ]

@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet ILI9341",
-  "version": "2.3.4",
+  "version": "2.3.6",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.3.4.bin",
-        "md5": "fc94ca3f577bd4a9d9e637384ae8e22d",
-        "summary": "Stable microSD SPI and display refresh; improved touch targets; Wi-Fi required; ILI9341"
+        "path": "pixel-v2.3.6.bin",
+        "md5": "b3a5325e295ff77bc9b879cac9f67a9b",
+        "summary": "Interactive battery saver: 90s resting screen, 3min backlight off, tap to wake, persistent parent toggle; battery indicator; ILI9341"
       }
     }
   ]

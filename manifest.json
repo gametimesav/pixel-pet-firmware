@@ -1,13 +1,13 @@
 {
   "name": "Pixel Pet",
-  "version": "2.3.6",
+  "version": "2.3.9",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "path": "pixel-v2.3.6.bin",
-        "md5": "93edf847bad34d93a6c0dc96aad1e6ac",
-        "summary": "Interactive battery saver: 90s resting screen, 3min backlight off, tap to wake, persistent parent toggle; ST7789"
+        "path": "pixel-v2.3.9.bin",
+        "md5": "2a9e116a96fa6a9009f4c71530154565",
+        "summary": "OTA catch-up: checks while resting, retries failed checks, installs pending updates when idle; ST7789"
       }
     }
   ]
